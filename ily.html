@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILY &lt3</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+VIC+Guides&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .container{
+      display: flex;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background-color: #f0f0f0;
+      height: 100vh;
+      width: 100vw;
+    }
+    .ques{
+      font-family: 'Playwrite AU VIC Guides', cursive;
+      font-size: calc(1.8vh + 1.8vw);
+      width: 68vw;
+      margin-bottom: 48vh;
+      text-align: center;
+      position: absolute;
+    }
+    .btn{
+      width: calc(10vh + 10vw);
+      height: calc(4vh + 4vw);
+      margin-bottom: 16vh;
+      background-color: #c2c2c2;
+      color: white;
+      font-family: 'Bungee', cursive;
+      font-size: calc(1.2vh + 1.2vw);
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    .text{
+      width: calc(24vh + 24vw);
+      height: calc(18vh + 18vw);
+      background-color: rgb(255, 255, 255);
+      border-radius: 16px;
+      border: 4px solid #c2c2c2;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Patrick Hand', cursive;
+      margin-bottom: -30vh;
+      position: absolute;
+
+      display: flex;
+      overflow: hidden;
+      font-size: calc(.2vh + .2vw);
+      padding: 10px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="ques">Things I admire and/or appreaciate about you:</div>
+
+    <button class="btn">CLick ME!</button>
+
+    <div class="text">HEllow hash</div>
+
+    <div class="count">You still have <span class="countnum"></span> more <span class="reasons"></span> to discover</div>
+
+  </div>
+  <script>
+    let text = document.querySelector(".text");
+    let count = [];
+    let reasons = [
+      "You are so kind and caring.",
+      "Your smile can brighten up anyone's day.",
+      "You have a great sense of humor.",
+      "You are incredibly talented.",
+      "You are a great listener.",
+      "Your creativity is inspiring.",
+      "You have a heart of gold.",
+      "You are an amazing friend.",
+      "Your eyes are oh so captivating.",
+      "The way you laugh is contagious.",
+      "You are so considerate when it comes to others.",
+      "How you gave that kid YOUR Kinder Joy was as sweet as the chocolate itself.",
+      "How you are effortlessly funny.",
+      "How passionate you are about your fanfics and the characters is so admirable.",
+      "How you are a total nerd and a geek, yet ur cool.",
+      "You like SpiderMan.",
+      "How disgustingly good your memory is at times.",
+      "How you remember the smallest details about me and our conversations.",
+      "How gracefully you manuever through messy situations.",
+      "How hard you try to make ur parents proud.",
+      "Your obsession over fictional men.",
+      "Your WAVY HAIR.",
+      "How energetic and enthusiastic you sound on voice mails.",
+      "Your clever and witty comebacks.",
+      "When you draw me",
+      "How imperfectly perfect your Eyebrows are.",
+
+    ];
+    let max = reasons.length;
+
+    let countnum = document.querySelector(".countnum");
+    let reasonstxt = document.querySelector(".reasons");
+    countnum.innerHTML = max;
+    reasonstxt.innerHTML = "reasons";
+
+    for (let i = 0; i < max; i++){
+      count.push(i);
+      console.log(count);
+    }
+
+    function roll(){
+      let rndnum = Math.floor(Math.random()*max);
+
+      text.innerHTML = reasons[rndnum];
+      let index = count.indexOf(rndnum);
+      if (index > -1){
+        count.splice(index, 1);
+      }
+      let numofcount = count.length;
+      countnum.innerHTML = numofcount;
+      if (numofcount == 1){
+        reasonstxt.innerHTML = "reason";
+      }
+      btn.innerHTML = "Roll Again!";
+    }
+
+    let btn = document.querySelector(".btn");
+    btn.addEventListener("click", roll);
+
+    const box = document.querySelector(".text");
+    let v = 1.6;
+    box.style.fontSize = `calc(${v}vh + ${v}vw)`;
+    while (
+      (box.scrollWidth > box.clientWidth ||
+      box.scrollHeight > box.clientHeight)
+      && v > 0.2
+    ){
+      v -= 0.05;
+      box.style.fontSize = `calc(${v}vh + ${v}vw)`;
+    }
+  </script>
+</body>
+</html>
